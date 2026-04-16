@@ -1,0 +1,316 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font-sans);color:var(--color-text-primary)}
+.wrap{padding:1rem 0;max-width:900px;margin:0 auto}
+.top-bar{display:flex;align-items:center;justify-content:space-between;margin-bottom:1.5rem;gap:12px;flex-wrap:wrap}
+.top-bar h1{font-size:18px;font-weight:500;letter-spacing:-0.02em}
+.top-bar small{font-size:12px;color:var(--color-text-secondary)}
+.btn-new{font-size:12px;padding:6px 14px;border:0.5px solid var(--color-border-secondary);border-radius:var(--border-radius-md);background:transparent;color:var(--color-text-primary);cursor:pointer}
+.btn-new:hover{background:var(--color-background-secondary)}
+.meta-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:8px;margin-bottom:1.5rem}
+.meta-row input,.meta-row select{width:100%;padding:7px 10px;font-size:13px;border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-md);background:var(--color-background-primary);color:var(--color-text-primary)}
+.meta-row label{font-size:11px;color:var(--color-text-secondary);display:block;margin-bottom:3px}
+.summary-bar{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:1.5rem}
+.scard{background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:10px 12px;text-align:center}
+.scard .num{font-size:22px;font-weight:500;line-height:1.2}
+.scard .lbl{font-size:11px;color:var(--color-text-secondary);margin-top:2px}
+.s-ok .num{color:#3B6D11}
+.s-aj .num{color:#BA7517}
+.s-ru .num{color:#A32D2D}
+.s-co .num{color:#501313}
+.section{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);margin-bottom:10px;overflow:hidden}
+.sec-head{display:flex;align-items:center;gap:8px;padding:10px 14px;cursor:pointer;border-bottom:0.5px solid var(--color-border-tertiary);user-select:none}
+.sec-head:hover{background:var(--color-background-secondary)}
+.sec-icon{font-size:14px;width:28px;height:28px;border-radius:6px;display:flex;align-items:center;justify-content:center;background:var(--color-background-secondary)}
+.sec-title{font-size:14px;font-weight:500;flex:1}
+.sec-status{font-size:11px;color:var(--color-text-secondary)}
+.chevron{font-size:12px;color:var(--color-text-tertiary);transition:transform 0.2s}
+.chevron.open{transform:rotate(180deg)}
+.items{padding:6px 0}
+.item-row{display:flex;align-items:center;gap:8px;padding:7px 14px;border-bottom:0.5px solid var(--color-border-tertiary)}
+.item-row:last-child{border-bottom:none}
+.item-name{flex:1;font-size:13px;color:var(--color-text-secondary)}
+.status-btns{display:flex;gap:4px}
+.sb{font-size:11px;padding:4px 8px;border-radius:5px;border:0.5px solid transparent;cursor:pointer;white-space:nowrap;font-weight:500;opacity:0.45;background:transparent;color:var(--color-text-secondary);transition:opacity 0.15s}
+.sb:hover{opacity:0.75}
+.sb.active{opacity:1}
+.sb-ok.active{background:#EAF3DE;color:#27500A;border-color:#639922}
+.sb-aj.active{background:#FAEEDA;color:#633806;border-color:#BA7517}
+.sb-ru.active{background:#FCEBEB;color:#791F1F;border-color:#E24B4A}
+.sb-co.active{background:#501313;color:#F7C1C1;border-color:#A32D2D}
+.obs-row{padding:6px 14px 10px;display:flex;gap:6px;align-items:center}
+.obs-row input{flex:1;font-size:12px;padding:5px 9px;border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-md);background:transparent;color:var(--color-text-primary)}
+.obs-row label{font-size:11px;color:var(--color-text-tertiary);white-space:nowrap}
+.bottom-bar{display:flex;gap:8px;margin-top:1rem;flex-wrap:wrap}
+.btn-fin{flex:1;padding:9px;font-size:13px;font-weight:500;border:none;border-radius:var(--border-radius-md);cursor:pointer;min-width:120px}
+.btn-save{background:var(--color-background-info);color:var(--color-text-info);border:0.5px solid var(--color-border-info)}
+.btn-print{background:var(--color-background-secondary);color:var(--color-text-primary);border:0.5px solid var(--color-border-secondary)}
+.global-status{text-align:center;padding:8px;border-radius:var(--border-radius-md);font-size:13px;font-weight:500;margin-bottom:1rem}
+.gs-ok{background:#EAF3DE;color:#27500A}
+.gs-aj{background:#FAEEDA;color:#633806}
+.gs-ru{background:#FCEBEB;color:#791F1F}
+.gs-co{background:#501313;color:#F7C1C1}
+.trucks-bar{display:flex;gap:6px;margin-bottom:1rem;flex-wrap:wrap;align-items:center}
+.truck-tab{font-size:12px;padding:5px 12px;border:0.5px solid var(--color-border-tertiary);border-radius:20px;cursor:pointer;background:transparent;color:var(--color-text-secondary)}
+.truck-tab.active{background:var(--color-background-secondary);color:var(--color-text-primary);border-color:var(--color-border-primary);font-weight:500}
+.truck-tab .dot{width:7px;height:7px;border-radius:50%;display:inline-block;margin-right:5px;background:#888}
+.dot-ok{background:#639922!important}.dot-aj{background:#BA7517!important}.dot-ru{background:#E24B4A!important}.dot-co{background:#A32D2D!important}
+</style>
+
+<div class="wrap">
+<h2 class="sr-only">Checklist de inspeção de caminhão — preencha os status de cada item e veja o resumo automático.</h2>
+
+<div class="top-bar">
+  <div>
+    <h1>Inspeção de Frota</h1>
+    <small id="date-label"></small>
+  </div>
+  <button class="btn-new" onclick="addTruck()">+ Novo Caminhão</button>
+</div>
+
+<div class="trucks-bar" id="trucks-bar"></div>
+
+<div class="meta-row">
+  <div><label>Placa / ID</label><input id="f-placa" placeholder="ABC-1234" oninput="saveMeta()"></div>
+  <div><label>Motorista</label><input id="f-motorista" placeholder="Nome do motorista" oninput="saveMeta()"></div>
+  <div><label>Hodômetro (km)</label><input id="f-km" placeholder="000000" type="number" oninput="saveMeta()"></div>
+  <div><label>Data da inspeção</label><input id="f-data" type="date" oninput="saveMeta()"></div>
+</div>
+
+<div id="global-status" class="global-status gs-ok">Aguardando avaliação</div>
+
+<div class="summary-bar">
+  <div class="scard s-ok"><div class="num" id="cnt-ok">0</div><div class="lbl">Bom</div></div>
+  <div class="scard s-aj"><div class="num" id="cnt-aj">0</div><div class="lbl">Ajuste</div></div>
+  <div class="scard s-ru"><div class="num" id="cnt-ru">0</div><div class="lbl">Ruim</div></div>
+  <div class="scard s-co"><div class="num" id="cnt-co">0</div><div class="lbl">Condenado</div></div>
+</div>
+
+<div id="sections-container"></div>
+
+<div class="bottom-bar">
+  <button class="btn-fin btn-print" onclick="printChecklist()">Imprimir / PDF</button>
+  <button class="btn-fin btn-save" onclick="exportJSON()">Exportar relatório</button>
+</div>
+</div>
+
+<script>
+const SECTIONS = [
+  {id:'motor',icon:'⚙',title:'Motor e Fluidos',items:[
+    'Nível de óleo do motor','Nível do fluido de arrefecimento','Correia dentada / alternador',
+    'Vazamentos (óleo, água, combustível)','Filtro de ar','Bateria e cabos elétricos','Escapamento'
+  ]},
+  {id:'suspensao',icon:'🔩',title:'Suspensão e Direção',items:[
+    'Molas / feixe de molas','Amortecedores','Pivôs e buchas','Barra estabilizadora',
+    'Direção hidráulica (folga)','Cubo de rodas (jogo axial)','Alinhamento'
+  ]},
+  {id:'freios',icon:'🛑',title:'Sistema de Freios',items:[
+    'Pastilhas / lonas de freio','Discos / tambores','Mangueiras e dutos de ar',
+    'Compressor de ar','Válvula relê / reguladora','Freio de estacionamento','Freio motor'
+  ]},
+  {id:'pneus',icon:'⭕',title:'Pneus e Rodas',items:[
+    'Calibragem dos pneus','Desgaste da banda de rodagem','Estado dos flancos',
+    'Pneu estepe','Parafusos de roda (torque)','Aro / roda (trincas, danos)'
+  ]},
+  {id:'iluminacao',icon:'💡',title:'Iluminação e Elétrica',items:[
+    'Faróis dianteiros','Lanternas traseiras','Luz de freio','Pisca-alerta / setas',
+    'Luz de ré','Luz de placa','Buzina','Tacógrafo / rastreador'
+  ]},
+  {id:'cabine',icon:'🪑',title:'Cabine e Carroceria',items:[
+    'Cintos de segurança','Espelhos retrovisores','Vidros e para-brisas',
+    'Limpadores de para-brisa','Portas e travas','Assentos e apoios','Extintor de incêndio'
+  ]},
+  {id:'documental',icon:'📋',title:'Documentação e Itens Obrigatórios',items:[
+    'CRLV em dia','Seguro DPVAT','Tacógrafo calibrado','Triângulo de emergência',
+    'Macaco e chave de roda','Cones ou faixas refletivas'
+  ]}
+];
+
+const STATUS = ['ok','aj','ru','co'];
+const STATUS_LABEL = {ok:'Bom',aj:'Ajuste',ru:'Ruim',co:'Condenado'};
+const STATUS_CLS = {ok:'sb-ok',aj:'sb-aj',ru:'sb-ru',co:'sb-co'};
+
+let trucks = [createTruck()];
+let currentTruck = 0;
+
+function createTruck(){
+  const data = {};
+  SECTIONS.forEach(s => {
+    s.items.forEach((_,i) => { data[s.id+'_'+i] = null; });
+  });
+  return {meta:{placa:'',motorista:'',km:'',data:today()},data,obs:{}};
+}
+
+function today(){
+  return new Date().toISOString().slice(0,10);
+}
+
+function addTruck(){
+  trucks.push(createTruck());
+  currentTruck = trucks.length-1;
+  renderAll();
+}
+
+function switchTruck(idx){
+  currentTruck = idx;
+  renderAll();
+}
+
+function saveMeta(){
+  const t = trucks[currentTruck];
+  t.meta.placa = document.getElementById('f-placa').value;
+  t.meta.motorista = document.getElementById('f-motorista').value;
+  t.meta.km = document.getElementById('f-km').value;
+  t.meta.data = document.getElementById('f-data').value;
+  renderTabs();
+}
+
+function setStatus(sid,idx,val){
+  const key = sid+'_'+idx;
+  trucks[currentTruck].data[key] = val;
+  renderSummary();
+  renderTabs();
+  document.querySelectorAll('.item-row[data-key="'+key+'"] .sb').forEach(b=>{
+    b.classList.toggle('active', b.dataset.val===val);
+  });
+}
+
+function getSectionStatusClass(sid){
+  const s = SECTIONS.find(x=>x.id===sid);
+  let worst = null;
+  const order = ['ok','aj','ru','co'];
+  s.items.forEach((_,i)=>{
+    const v = trucks[currentTruck].data[sid+'_'+i];
+    if(v && (worst===null || order.indexOf(v)>order.indexOf(worst))) worst=v;
+  });
+  return worst;
+}
+
+function renderTabs(){
+  const bar = document.getElementById('trucks-bar');
+  bar.innerHTML = trucks.map((t,i)=>{
+    const ws = worstStatus(i);
+    return `<button class="truck-tab${i===currentTruck?' active':''}" onclick="switchTruck(${i})">
+      <span class="dot ${ws?'dot-'+ws:''}"></span>${t.meta.placa||'Caminhão '+(i+1)}
+    </button>`;
+  }).join('');
+}
+
+function worstStatus(idx){
+  const t = trucks[idx];
+  const order = ['ok','aj','ru','co'];
+  let worst = null;
+  Object.values(t.data).forEach(v=>{
+    if(v && (worst===null||order.indexOf(v)>order.indexOf(worst))) worst=v;
+  });
+  return worst;
+}
+
+function renderMeta(){
+  const t = trucks[currentTruck].meta;
+  document.getElementById('f-placa').value = t.placa;
+  document.getElementById('f-motorista').value = t.motorista;
+  document.getElementById('f-km').value = t.km;
+  document.getElementById('f-data').value = t.data||today();
+}
+
+function renderSummary(){
+  const data = trucks[currentTruck].data;
+  const cnt = {ok:0,aj:0,ru:0,co:0};
+  Object.values(data).forEach(v=>{ if(v) cnt[v]++; });
+  document.getElementById('cnt-ok').textContent = cnt.ok;
+  document.getElementById('cnt-aj').textContent = cnt.aj;
+  document.getElementById('cnt-ru').textContent = cnt.ru;
+  document.getElementById('cnt-co').textContent = cnt.co;
+  const gs = document.getElementById('global-status');
+  const total = Object.keys(data).length;
+  const filled = Object.values(data).filter(Boolean).length;
+  if(filled===0){gs.textContent='Aguardando avaliação';gs.className='global-status gs-ok';return;}
+  const pct = Math.round(filled/total*100);
+  let cl='gs-ok',msg='';
+  if(cnt.co>0){cl='gs-co';msg='Reprovado — item(ns) condenado(s)';}
+  else if(cnt.ru>0){cl='gs-ru';msg='Atenção — itens ruins encontrados';}
+  else if(cnt.aj>0){cl='gs-aj';msg='Manutenção preventiva recomendada';}
+  else{cl='gs-ok';msg='Aprovado — veículo em bom estado';}
+  gs.textContent = msg + ' · ' + pct + '% avaliado';
+  gs.className = 'global-status '+cl;
+}
+
+let openSections = new Set(SECTIONS.map(s=>s.id));
+
+function toggleSection(sid){
+  if(openSections.has(sid)) openSections.delete(sid);
+  else openSections.add(sid);
+  const body = document.getElementById('sec-body-'+sid);
+  const chev = document.getElementById('chev-'+sid);
+  if(body) body.style.display = openSections.has(sid)?'block':'none';
+  if(chev) chev.classList.toggle('open', openSections.has(sid));
+}
+
+function renderSections(){
+  const container = document.getElementById('sections-container');
+  const data = trucks[currentTruck].data;
+  const obs = trucks[currentTruck].obs;
+  container.innerHTML = SECTIONS.map(s=>{
+    const ws = getSectionStatusClass(s.id);
+    const wsLabel = ws ? STATUS_LABEL[ws] : '—';
+    const wsColor = ws ? {ok:'#3B6D11',aj:'#BA7517',ru:'#A32D2D',co:'#F7C1C1'}[ws] : 'var(--color-text-tertiary)';
+    const rows = s.items.map((item,i)=>{
+      const key = s.id+'_'+i;
+      const cur = data[key];
+      const btns = STATUS.map(st=>`<button class="sb ${STATUS_CLS[st]}${cur===st?' active':''}" data-val="${st}" onclick="setStatus('${s.id}',${i},'${st}')">${STATUS_LABEL[st]}</button>`).join('');
+      return `<div class="item-row" data-key="${key}"><span class="item-name">${item}</span><div class="status-btns">${btns}</div></div>`;
+    }).join('');
+    const isOpen = openSections.has(s.id);
+    return `<div class="section">
+      <div class="sec-head" onclick="toggleSection('${s.id}')">
+        <div class="sec-icon">${s.icon}</div>
+        <span class="sec-title">${s.title}</span>
+        <span class="sec-status" style="color:${wsColor};font-weight:500">${wsLabel}</span>
+        <span class="chevron${isOpen?' open':''}" id="chev-${s.id}">▼</span>
+      </div>
+      <div id="sec-body-${s.id}" style="display:${isOpen?'block':'none'}">
+        <div class="items">${rows}</div>
+        <div class="obs-row">
+          <label>Observações:</label>
+          <input placeholder="Anotações do motorista..." value="${obs[s.id]||''}" oninput="trucks[currentTruck].obs['${s.id}']=this.value">
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function renderAll(){
+  renderTabs();
+  renderMeta();
+  renderSummary();
+  renderSections();
+}
+
+function printChecklist(){
+  window.print();
+}
+
+function exportJSON(){
+  const t = trucks[currentTruck];
+  const lines = [`INSPEÇÃO DE FROTA\n`];
+  lines.push(`Placa: ${t.meta.placa||'—'}  |  Motorista: ${t.meta.motorista||'—'}  |  KM: ${t.meta.km||'—'}  |  Data: ${t.meta.data||'—'}\n`);
+  SECTIONS.forEach(s=>{
+    lines.push(`\n── ${s.title.toUpperCase()} ──`);
+    s.items.forEach((item,i)=>{
+      const v = t.data[s.id+'_'+i];
+      lines.push(`  ${item}: ${v?STATUS_LABEL[v]:'Não avaliado'}`);
+    });
+    if(t.obs[s.id]) lines.push(`  Obs: ${t.obs[s.id]}`);
+  });
+  const blob = new Blob([lines.join('\n')],{type:'text/plain'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `inspecao_${t.meta.placa||'caminhao'}_${t.meta.data||'sem_data'}.txt`;
+  a.click();
+}
+
+document.getElementById('date-label').textContent = new Date().toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+renderAll();
+</script>
